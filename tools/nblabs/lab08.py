@@ -34,34 +34,25 @@ The design is saved to `helpdesk_design.json`, which the end-to-end build reads 
 """),
     md("## Setup"),
     code(SETUP),
-    code('''# Load a tool to copy a design with some settings changed.
-#   Why: you change levers without touching the original.
-from dataclasses import replace
-# Load tools to show formatted text and tables in the notebook.
-#   Why: the decision is made from side-by-side numbers.
+    code('''from dataclasses import replace
+# What: Load a tool to copy a design with some settings changed. Why: you change levers without touching the original.
 from IPython.display import Markdown, display
-# Load the course helpers: the capstone, prices and the traffic simulator.
-#   Why: the capstone puts every earlier lab together into one decision.
-from sdlab import capstone, prices, traffic'''),
+# What: Load tools to show formatted text and tables in the notebook. Why: the decision is made from side-by-side numbers.
+from sdlab import capstone, prices, traffic
+# What: Load the course helpers: the capstone, prices and the traffic simulator. Why: the capstone puts every earlier lab together into one decision.'''),
     md("## Step 1 · The naive design: the RAG capstone as it stands"),
-    code('''# Measure the naive design on a salary day.
-#   Why: the starting point to beat.
-base = capstone.evaluate(traffic.NAIVE)
-# Show its results.
-#   Why: failures and waits at the peak.
-display(pd.DataFrame([base["salary day"]]))
-# Print its cost per turn and per month.
-#   Why: the cost to beat too.
-print("Cost per turn:", prices.cents(base["cost per turn"]), f"· ${base['monthly']:,.0f} a month")'''),
+    code('''base = capstone.evaluate(traffic.NAIVE)
+# What: Measure the naive design on a salary day. Why: the starting point to beat.
+display(pd.DataFrame([base["salary day"]]))   # What: Show its results. Why: failures and waits at the peak.
+print("Cost per turn:", prices.cents(base["cost per turn"]), f"· ${base['monthly']:,.0f} a month")
+# What: Print its cost per turn and per month. Why: the cost to beat too.'''),
     md("""
 ## Step 2 · Your design
 
 **✏️ Exercise 1.** Set every lever. The comments say which lab measured it. Every later cell reads `DESIGN`, so
 change one and run everything again.
 """),
-    code('''# Your design: every lever from Labs 1-6, each line says which lab.
-#   Why: every choice is written down, so the decision can be reviewed.
-DESIGN = replace(traffic.DESIGNED,
+    code('''DESIGN = replace(traffic.DESIGNED,
     name="my design",
     routing=True,             # small / mid / reasoning by question                    Lab 2
     prefix_cache=True,        # stable instructions first, cached                      Lab 3
@@ -73,10 +64,9 @@ DESIGN = replace(traffic.DESIGNED,
     timeout=3.0,              # seconds to wait for the first token                    Lab 6
     fallback=True,            # Provider B, then our own model                         Lab 6
     breaker=True,             # stop calling a failing provider                        Lab 6
-    shedding=True)            # drop low-priority work first                           Lab 6''',
-         '''# Your design: switch on the levers marked ✏️.
-#   Why: every choice is written down, so the decision can be reviewed.
-DESIGN = replace(traffic.DESIGNED,
+    shedding=True)            # drop low-priority work first                           Lab 6
+# What: Your design: every lever from Labs 1-6, each line says which lab. Why: every choice is written down, so the decision can be reviewed.''',
+         '''DESIGN = replace(traffic.DESIGNED,
     name="my design",
     routing=False,            # ✏️ small / mid / reasoning by question                  Lab 2
     prefix_cache=False,       # ✏️ stable instructions first, cached                    Lab 3
@@ -88,70 +78,50 @@ DESIGN = replace(traffic.DESIGNED,
     timeout=30.0,             # ✏️ seconds to wait for the first token                  Lab 6
     fallback=False,           # ✏️ Provider B, then our own model                       Lab 6
     breaker=False,            # ✏️ stop calling a failing provider                      Lab 6
-    shedding=False)           # ✏️ drop low-priority work first                         Lab 6'''),
+    shedding=False)           # ✏️ drop low-priority work first                         Lab 6
+# What: Your design: switch on the levers marked ✏️. Why: every choice is written down, so the decision can be reviewed.'''),
     md("""
 ## Step 3 · Salary day
 
 The target: **every customer chat answered, first words under 1 s for 95%**. If yours misses, the table says where:
 errors → Lab 6; slow first words → Labs 3, 5 and 6.
 """),
-    code('''# Measure your design on a salary day.
-#   Why: the busiest, riskiest day.
-mine = capstone.evaluate(DESIGN)
-# Show both designs side by side.
-#   Why: the case for the change.
+    code('''mine = capstone.evaluate(DESIGN)   # What: Measure your design on a salary day. Why: the busiest, riskiest day.
 display(pd.DataFrame([base["salary day"], mine["salary day"]]).set_index("design").T)
-# Take what happened to Asha.
-#   Why: one customer's experience.
-a = mine["asha"]
-# Print whether she got an answer, from which provider, and how fast.
-#   Why: what a customer notices.
+# What: Show both designs side by side. Why: the case for the change.
+a = mine["asha"]   # What: Take what happened to Asha. Why: one customer's experience.
 print(f"Asha: {a['status']} via {a['provider'] or '-'}, first words in {a['first words (s)']} s")
-# Check the target: 99.9% answered and first words within 1 second for 95% of chats.
-#   Why: the service level the bank promised.
+# What: Print whether she got an answer, from which provider, and how fast. Why: what a customer notices.
 ok = mine["salary day"]["answered"] >= 0.999 and (mine["salary day"]["first words p95 (s)"] or 99) < 1.0
-# Say whether it meets the target.
-#   Why: if not, change a lever and run again.
-print("✅ Meets the target." if ok else "❌ Misses the target: change a lever in Step 2 and run again.")'''),
+# What: Check the target: 99.9% answered and first words within 1 second for 95% of chats. Why: the service level the bank promised.
+print("✅ Meets the target." if ok else "❌ Misses the target: change a lever in Step 2 and run again.")
+# What: Say whether it meets the target. Why: if not, change a lever and run again.'''),
     md("## Step 4 · Price it\n\nThe simulator's *cost per answer* above is salary day only: Provider A down, "
        "failed tries and fallbacks adding model calls. Here is an average day: the cost per turn from Lab 7's waterfall."),
-    code('''# Record the cost per turn and per month for both designs.
-#   Why: the number finance will ask for.
-rows = [{"design": d["name"], "cost per turn": prices.cents(d["cost per turn"]),
+    code('''rows = [{"design": d["name"], "cost per turn": prices.cents(d["cost per turn"]),
          "a month at 1M turns a day": f"${d['monthly']:,.0f}"} for d in (base, mine)]
-# Show them.
-#   Why: compare the bills.
-display(pd.DataFrame(rows))
-# Print the triage model used.
-#   Why: part of what the cost depends on.
-print("Triage model:", mine["triage"])
-# Print how many background workers are needed.
-#   Why: part of what the cost depends on.
-print("Background workers:", mine["workers"])'''),
+# What: Record the cost per turn and per month for both designs. Why: the number finance will ask for.
+display(pd.DataFrame(rows))   # What: Show them. Why: compare the bills.
+print("Triage model:", mine["triage"])   # What: Print the triage model used. Why: part of what the cost depends on.
+print("Background workers:", mine["workers"])
+# What: Print how many background workers are needed. Why: part of what the cost depends on.'''),
     md("""
 ## Step 5 · The one-page summary
 
 **✏️ Exercise 2.** Write your recommendation in one or two sentences: what you'd build, what it costs, and the main
 risk. Then save the design for the end-to-end build.
 """),
-    code('''# Your recommendation: what to build, what it costs, and the main risk.
-#   Why: the capstone ends in a decision someone can act on.
-RECOMMENDATION = ("Build the designed HelpDesk: routing, prefix and semantic caching, five deployments, a 3 s "
+    code('''RECOMMENDATION = ("Build the designed HelpDesk: routing, prefix and semantic caching, five deployments, a 3 s "
                   "timeout, a circuit breaker and Provider B as fallback. It answers every chat on salary day with "
                   "Provider A down, for about a quarter of today's cost per turn; the main risk is a wrong cached "
-                  "answer, so caching stays strict and personal questions are never cached.")''',
-         '''# Your recommendation: what to build, what it costs, and the main risk.
-#   Why: the capstone ends in a decision someone can act on.
-RECOMMENDATION = ""     # ✏️ what you'd build, what it costs, the main risk'''),
-    code('''# Show the one-page summary.
-#   Why: one page a manager can read and sign off.
-display(Markdown(capstone.summary(mine, base, RECOMMENDATION)))
-# Save your design to a file.
-#   Why: the next track builds on it.
-path = capstone.save(mine)
-# Print where it was saved.
-#   Why: so you can find it.
-print("Saved", path, "for the end-to-end build.")'''),
+                  "answer, so caching stays strict and personal questions are never cached.")
+# What: Your recommendation: what to build, what it costs, and the main risk. Why: the capstone ends in a decision someone can act on.''',
+         '''RECOMMENDATION = ""     # ✏️ what you'd build, what it costs, the main risk
+# What: Your recommendation: what to build, what it costs, and the main risk. Why: the capstone ends in a decision someone can act on.'''),
+    code('''display(Markdown(capstone.summary(mine, base, RECOMMENDATION)))
+# What: Show the one-page summary. Why: one page a manager can read and sign off.
+path = capstone.save(mine)   # What: Save your design to a file. Why: the next track builds on it.
+print("Saved", path, "for the end-to-end build.")   # What: Print where it was saved. Why: so you can find it.'''),
     md("""
 ## What's next
 
