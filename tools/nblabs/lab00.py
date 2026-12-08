@@ -29,8 +29,14 @@ designs. The next seven labs build the second one, step by step.
 """),
     md("## Setup"),
     code(SETUP),
-    code('''from IPython.display import HTML, Markdown, display
+    code('''# Load tools to show web content, formatted text and tables in the notebook.
+#   Why: results are easier to judge when laid out clearly.
+from IPython.display import HTML, Markdown, display
+# Load the course helpers: the bridge, checks, concepts, prices and traffic.
+#   Why: they let you test a design on paper before paying for servers.
 from sdlab import bridge, checks, concepts, prices, traffic
+# Show the map linking each system design concept to the earlier tracks.
+#   Why: build on what learners already know.
 display(HTML(concepts.map_html()))'''),
     md("""
 ## Part A · What the RAG track gave us, multiplied out
@@ -38,21 +44,39 @@ display(HTML(concepts.map_html()))'''),
 Every number below was measured *per answer* in the earlier tracks. Multiply by a million a day and the questions
 change: not *"is the answer right?"* but *"how many at once, how fast, what if a provider fails, what's the bill?"*
 """),
-    code('''display(pd.DataFrame(bridge.from_rag()))'''),
+    code('''# Show what the RAG track built, and what it left out.
+#   Why: a working pipeline isn't yet a service thousands can rely on.
+display(pd.DataFrame(bridge.from_rag()))'''),
     md("""
 **✏️ Exercise 1 · How many at once?** If 35 chats arrive a second and each reply takes about 4 seconds to write,
 how many replies are being written at the same moment? This is **Little's law**: *in progress = arrivals per second
 × seconds each*. You'll use it to size servers (Lab 1), slots (Lab 4) and workers (Lab 7).
 """),
-    code('''def in_flight(per_second, seconds):
+    code('''# Define how many replies are being written at the same moment.
+#   Why: it decides how much capacity the service needs at the busiest time.
+def in_flight(per_second, seconds):
+    # Arrivals per second times seconds per reply.
+    #   Why: a simple rule (Little's law) that sizes the whole system.
     return per_second * seconds
 
+# Check your function.
+#   Why: the number below depends on it.
 in_flight = checks.check_in_flight(in_flight)
+# Print the replies in progress at the 09:00 peak.
+#   Why: the load the design must handle.
 print("Replies being written at 09:00:", in_flight(prices.PEAK_PER_SECOND, 4))''',
-         '''def in_flight(per_second, seconds):
+         '''# Define how many replies are being written at the same moment.
+#   Why: it decides how much capacity the service needs at the busiest time.
+def in_flight(per_second, seconds):
+    # Your turn: work out the replies in progress.
+    #   Why: it decides how much capacity the service needs at the busiest time.
     raise NotImplementedError   # ✏️ arrivals per second × seconds each
 
+# Check your function.
+#   Why: the number below depends on it.
 in_flight = checks.check_in_flight(in_flight)
+# Print the replies in progress at the 09:00 peak.
+#   Why: the load the design must handle.
 print("Replies being written at 09:00:", in_flight(prices.PEAK_PER_SECOND, 4))'''),
     md("""
 ## Part B · 09:00 on salary day, twice
@@ -62,7 +86,11 @@ caching, a 30-second wait, no plan B. The **designed** system has every lever th
 traffic: about 5,300 customer chats in four minutes, a rush of 300 identical questions at 09:00, and Provider A
 hanging from 09:00.
 """),
-    code('''day = bridge.salary_day()
+    code('''# Simulate a salary day with and without a proper design.
+#   Why: the bank's busiest day is when failures hurt most.
+day = bridge.salary_day()
+# Show the summary for each design side by side.
+#   Why: compare failures, waits and cost.
 display(pd.DataFrame(day["summary"]).set_index("design").T)'''),
     md("""
 The naive app answers **none** of them: one deployment's rate limit is far below the peak, so requests are refused
@@ -71,15 +99,23 @@ sheds 212 low-priority jobs (suggested replies, summaries) to do it.
 
 Every five seconds, from 08:59 (the designed system):
 """),
-    code('''display(pd.DataFrame(day["timeline"]["designed"]).head(18))'''),
+    code('''# Show the first 18 moments of the designed system's day.
+#   Why: see how it copes as traffic rises.
+display(pd.DataFrame(day["timeline"]["designed"]).head(18))'''),
     md("""
 ## Part C · Asha's turn, stage by stage
 
 Each number comes from a concept in this track ("SD n"), and most build on one you've already met (the
 "earlier" column links back to the LLM and RAG tracks; you don't need to re-learn them).
 """),
-    code('''for name, a in day["asha"].items():
+    code('''# Go through what happened to Asha under each design.
+#   Why: one customer's experience makes the numbers real.
+for name, a in day["asha"].items():
+    # Print whether she got an answer, from which provider, and how fast the first words came.
+    #   Why: what a customer actually notices.
     print(f"{name:9} {a['status']:6} via {a['provider'] or '-':11} first words: {a['first words (s)']} s")
+# Show each step of her request.
+#   Why: see where the time went.
 display(pd.DataFrame(bridge.asha_trace()))'''),
     md("""
 **0.61 s** to her first words, via Provider B, for **0.84¢**. The rest of the track explains each row: why the

@@ -19,7 +19,9 @@ which model each question deserves; and **RAG vs fine-tuning** decides where Exa
     concept_header(2),
     md("## Setup"),
     code(SETUP),
-    code('''from sdlab import bridge, checks, gateway, prices'''),
+    code('''# Load the course helpers: the bridge, checks, the AI gateway and prices.
+#   Why: a gateway is the one place every model call goes through.
+from sdlab import bridge, checks, gateway, prices'''),
     md(f"""
 ## Part A · One front door {concept_tag(16)}
 
@@ -27,14 +29,30 @@ Apps ask for an **alias** such as `helpdesk-chat`, never a provider. The gateway
 targets, finds the tenant from the API key, checks the tenant's token budget, calls the first target that works
 and logs every call.
 """),
-    code('''display(pd.DataFrame([{"alias": a, "targets in order": " → ".join(f"{p} ({m})" for p, m, _ in t)}
+    code('''# Show each model alias and the providers it falls back through, in order.
+#   Why: apps ask for a role, not a provider, so the gateway can switch providers without code changes.
+display(pd.DataFrame([{"alias": a, "targets in order": " → ".join(f"{p} ({m})" for p, m, _ in t)}
                       for a, t in gateway.ALIASES.items()]))
+# Start a gateway.
+#   Why: to send calls through it.
 gw = gateway.Gateway()
+# Send Asha's question as the retail app.
+#   Why: a normal call.
 gw.call("helpdesk-chat", bridge.ASHA, "key-retail-app")
+# Mark Provider A as down.
+#   Why: providers fail; the 09:00 peak is the worst time.
 gw.down.add("Provider A")                               # 09:00: Provider A stops answering
+# Send the same question again.
+#   Why: the gateway should fall back to the next provider.
 gw.call("helpdesk-chat", bridge.ASHA, "key-retail-app")
+# Send a simple question to the small model, as the business app.
+#   Why: easy questions don't need an expensive model.
 gw.call("helpdesk-small", "What are your branch timings?", "key-business")
+# Send a call with a stolen key.
+#   Why: the gateway must refuse it.
 gw.call("helpdesk-chat", bridge.ASHA, "key-stolen")
+# Show the gateway's log.
+#   Why: one log shows every call, provider, cost and refusal.
 display(pd.DataFrame(gw.log))'''),
     md("""
 One place to change a provider, rotate a key, cap a tenant and see every call. The app never changed. (Without a key
@@ -47,7 +65,9 @@ ExampleBank's 40 test questions, answered by the small, mid and reasoning models
 money questions (charges, refunds, fees, disputes) to the mid model, comparisons and plans to the reasoning model,
 and the rest to the small one.
 """),
-    code('''display(pd.DataFrame(gateway.evaluate_routing()))'''),
+    code('''# Measure how well questions are routed to the right size of model.
+#   Why: sending easy questions to big models wastes money; hard ones to small models loses quality.
+display(pd.DataFrame(gateway.evaluate_routing()))'''),
     md("""
 Routing gets the same 38 of 40 right as "everything to the mid model", for about **$40,000 a month less**. The
 reasoning model adds nothing here, at about 8× the mid model's cost per answer.
@@ -55,26 +75,56 @@ reasoning model adds nothing here, at about 8× the mid model's cost per answer.
 These 40 questions are mostly about money, so the router sends 24 to the mid model. The decks assume a typical
 day's mix of **70% small / 25% mid / 5% reasoning**; you'll price that mix next.
 """),
-    code('''display(pd.DataFrame(gateway.routing_table()).head(12))'''),
+    code('''# Show the first 12 routing decisions.
+#   Why: see which questions go where, and why.
+display(pd.DataFrame(gateway.routing_table()).head(12))'''),
     md("""
 **✏️ Exercise 1.** Write `mix_cost(mix, prices_per_turn)`: the average cost of a turn, given each model's share
 and its cost per turn.
 """),
-    code('''def mix_cost(mix, prices_per_turn):
+    code('''# Define the average cost per turn for a mix of model sizes.
+#   Why: routing saves money only if the mix is right.
+def mix_cost(mix, prices_per_turn):
+    # Add up each size's share times its cost per turn.
+    #   Why: a weighted average.
     return sum(share * prices_per_turn[size] for size, share in mix.items())
 
+# Check your function.
+#   Why: the costs below depend on it.
 mix_cost = checks.check_mix_cost(mix_cost)
+# Work out the cost per turn for each size, with part of the prompt cached.
+#   Why: realistic prices per answer.
 per_turn = {s: prices.turn_cost(s, fresh=1840, cached=3000) for s in ("small", "mid", "reasoning")}
+# Compare sending everything to the mid model with the slides' mix.
+#   Why: see what routing saves.
 for name, mix in {"all mid": {"mid": 1.0}, "decks' mix": prices.MIX}.items():
+    # Work out the cost per turn.
+    #   Why: the basis for the monthly bill.
     c = mix_cost(mix, per_turn)
+    # Print it per turn and per month.
+    #   Why: the saving finance will see.
     print(f"{name:12} {prices.cents(c):>6} a turn  ${prices.monthly(c):>9,.0f} a month")''',
-         '''def mix_cost(mix, prices_per_turn):
+         '''# Define the average cost per turn for a mix of model sizes.
+#   Why: routing saves money only if the mix is right.
+def mix_cost(mix, prices_per_turn):
+    # Your turn: work out the average cost per turn.
+    #   Why: routing saves money only if the mix is right.
     raise NotImplementedError   # ✏️ sum of share × cost per turn
 
+# Check your function.
+#   Why: the costs below depend on it.
 mix_cost = checks.check_mix_cost(mix_cost)
+# Work out the cost per turn for each size, with part of the prompt cached.
+#   Why: realistic prices per answer.
 per_turn = {s: prices.turn_cost(s, fresh=1840, cached=3000) for s in ("small", "mid", "reasoning")}
+# Compare sending everything to the mid model with the slides' mix.
+#   Why: see what routing saves.
 for name, mix in {"all mid": {"mid": 1.0}, "decks' mix": prices.MIX}.items():
+    # Work out the cost per turn.
+    #   Why: the basis for the monthly bill.
     c = mix_cost(mix, per_turn)
+    # Print it per turn and per month.
+    #   Why: the saving finance will see.
     print(f"{name:12} {prices.cents(c):>6} a turn  ${prices.monthly(c):>9,.0f} a month")'''),
     md(f"""
 ## Part C · Where do the policies live? {concept_tag(12)}
@@ -82,7 +132,9 @@ for name, mix in {"all mid": {"mid": 1.0}, "decks' mix": prices.MIX}.items():
 ExampleBank's fee table and reversal times change most months. On 1 September, POL-12 v7 cut duplicate-payment
 reversals from 7 working days to 5. A model fine-tuned in August still says 7.
 """),
-    code('''display(pd.DataFrame(gateway.rag_vs_finetune()))'''),
+    code('''# Compare RAG with fine-tuning on cost, freshness and effort.
+#   Why: choose how to teach the model the bank's policies.
+display(pd.DataFrame(gateway.rag_vs_finetune()))'''),
     md("""
 **Look facts up; fine-tune for tone.** RAG updates in minutes and shows its source; a fine-tune is for how HelpDesk
 writes (ExampleBank's voice, Hinglish replies), which rarely changes.
