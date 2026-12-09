@@ -113,7 +113,7 @@ def waterfall(r: Request = AS_BUILT) -> list[dict]:
     rows = []
     for k in ORDER:
         s, e = sch[k]
-        bar = " " * int(round(s * scale)) + "█" * max(1, int(round((e - s) * scale)))
+        bar = "·" * int(round(s * scale)) + "█" * max(1, int(round((e - s) * scale)))
         rows.append({"step": k, "starts at (s)": round(s, 2), "takes (s)": round(e - s, 2), "ends at (s)": round(e, 2),
                      "timeline": bar})
     return rows
