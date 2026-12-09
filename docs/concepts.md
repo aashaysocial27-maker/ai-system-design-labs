@@ -1,4 +1,4 @@
-# The 27 AI System Design concepts and the earlier concepts they build on
+# The 33 AI System Design concepts and the earlier concepts they build on
 
 Generated from `sdlab/concepts.py`.
 
@@ -33,6 +33,12 @@ Generated from `sdlab/concepts.py`.
 | 27 | Batch inference | 7 · Scale & spend | Cost | Send many requests together to run later, at a lower price. |
 | 26 | GPU vs API cost | 7 · Scale & spend | Cost | Rent a model per token, or run it yourself on GPUs paid by the hour. |
 | 13 | Cost optimization | 7 · Scale & spend | Cost | Lower the cost per answer without making answers worse. |
+| 28 | Latency waterfall | 8 · Find the slow step | Speed | Time every step of one request on one timeline, to see where the seconds go. |
+| 29 | Latency budgets | 8 · Find the slow step | Speed | Split the promised wait into a budget per step, each with an owner. |
+| 30 | Parallel calls | 8 · Find the slow step | Speed | Run steps that don't depend on each other at the same time. |
+| 31 | Constrained generation | 8 · Find the slow step | Speed | Ask for a short, structured answer: fewer output tokens, a shorter wait. |
+| 32 | Context compression | 8 · Find the slow step | Speed | Send fewer input tokens: summarise history, keep only the passage that answers. |
+| 33 | Prompt optimisation for speed | 8 · Find the slow step | Speed | Trim the instructions and put the stable part first, so more is cached. |
 
 ## Chains
 
@@ -42,6 +48,7 @@ Generated from `sdlab/concepts.py`.
 - **Serving** (21 → 22 → 23 → 24 → 25): How one GPU serves many users at once.
 - **Resilience** (7 → 8 → 9 → 15 → 19): What happens when a provider is slow, full or down.
 - **Cost** (10 → 27 → 26 → 13): Spending less without making users wait.
+- **Speed** (28 → 29 → 30 → 31 → 32 → 33): Measure where the time goes, then cut the step that sets the total.
 
 ## Bridge from the LLM and RAG tracks
 
@@ -84,3 +91,12 @@ Generated from `sdlab/concepts.py`.
 | SD 26 · GPU vs API cost | [LLM 21 · Open vs closed models](https://colab.research.google.com/github/aashaysocial27-maker/llm-concepts-labs/blob/main/notebooks/01_choose_the_model.ipynb) (LLM Lab 1) | running it yourself needs an open model |
 | SD 26 · GPU vs API cost | [LLM 25 · Quantization](https://colab.research.google.com/github/aashaysocial27-maker/llm-concepts-labs/blob/main/notebooks/07_improve_and_customise.ipynb) (LLM Lab 7) | a quantized model fits on fewer, cheaper GPUs |
 | SD 27 · Batch inference | [LLM 12 · Token pricing](https://colab.research.google.com/github/aashaysocial27-maker/llm-concepts-labs/blob/main/notebooks/03_count_and_price.ipynb) (LLM Lab 3) | batch prices are about half the normal token price |
+| SD 28 · Latency waterfall | [RAG 11 · Reranking](https://colab.research.google.com/github/aashaysocial27-maker/rag-concepts-labs/blob/main/notebooks/05_retrieve_and_rank.ipynb) (RAG Lab 5) | every retrieval step (rewrite, search, rerank) is a bar on the waterfall |
+| SD 29 · Latency budgets | new in this track | |
+| SD 30 · Parallel calls | [RAG 16 · Query rewriting](https://colab.research.google.com/github/aashaysocial27-maker/rag-concepts-labs/blob/main/notebooks/04_rewrite_the_query.ipynb) (RAG Lab 4) | the query rewrite and the account lookup don't need each other, so they can overlap |
+| SD 31 · Constrained generation | [LLM 9 · Structured outputs](https://colab.research.google.com/github/aashaysocial27-maker/llm-concepts-labs/blob/main/notebooks/05_model_writes.ipynb) (LLM Lab 5) | structured outputs make the answer short and parseable: fewer tokens to write |
+| SD 31 · Constrained generation | [LLM 2 · Transformer](https://colab.research.google.com/github/aashaysocial27-maker/llm-concepts-labs/blob/main/notebooks/04_model_reads_it.ipynb) (LLM Lab 4) | the model writes one token at a time, so output length sets most of the wait |
+| SD 32 · Context compression | [LLM 4 · Context window](https://colab.research.google.com/github/aashaysocial27-maker/llm-concepts-labs/blob/main/notebooks/03_count_and_price.ipynb) (LLM Lab 3) | the context window is what you're filling; fewer tokens are faster to read |
+| SD 32 · Context compression | [RAG 19 · Parent-child chunking](https://colab.research.google.com/github/aashaysocial27-maker/rag-concepts-labs/blob/main/notebooks/02_chunk.ipynb) (RAG Lab 2) | parent-child retrieval sends the section that answers, not the whole policy |
+| SD 33 · Prompt optimisation for speed | [LLM 10 · Prompt caching](https://colab.research.google.com/github/aashaysocial27-maker/llm-concepts-labs/blob/main/notebooks/04_model_reads_it.ipynb) (LLM Lab 4) | a cached prefix is read at a tenth of the price and faster |
+| SD 33 · Prompt optimisation for speed | [LLM 11 · Cache-friendly order](https://colab.research.google.com/github/aashaysocial27-maker/llm-concepts-labs/blob/main/notebooks/04_model_reads_it.ipynb) (LLM Lab 4) | the cache only works if the stable part comes first |

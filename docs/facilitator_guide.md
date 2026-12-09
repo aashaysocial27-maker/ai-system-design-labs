@@ -65,7 +65,7 @@ timeouts, circuit breakers, load shedding, single-flight) have no box.
 | 13:50 | 5 | The 0.6 s budget; `queue_wait` (exercise) | a real stream with a key |
 | 14:30 | 6 | The ladder; `should_open` (exercise); timeouts | the breaker by hand |
 | 15:30 | 7 | Async jobs; `breakeven` (exercise); the waterfall | |
-| 16:20 | Quick checks; set the capstone | | Capstone (`08_capstone`) |
+| 16:20 | Quick checks; set the capstone | | Capstone (`09_capstone`) |
 
 ### Two days: everything
 

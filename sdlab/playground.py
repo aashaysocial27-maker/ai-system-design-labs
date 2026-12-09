@@ -3,7 +3,7 @@
     from sdlab.playground import launch
     launch()            # in Colab: prints a public link to share; elsewhere http://127.0.0.1:7860
 
-Tabs follow the seven steps of the AI System Design decks, plus Lab 0 and the capstone. Each tab names the SD
+Tabs follow the eight steps of the AI System Design decks, plus Lab 0 and the capstone. Each tab names the SD
 concepts it covers and links (one line each) only the earlier LLM and RAG concepts it uses: no re-teaching.
 """
 from __future__ import annotations
@@ -17,7 +17,7 @@ import pandas as pd
 
 from llmlab import keys, models, providers
 
-from . import bridge, budget, capstone, concepts, edge, gateway, prices, resilience, serve, spend, stream, traffic
+from . import bridge, budget, capstone, concepts, edge, gateway, latency, prices, resilience, serve, spend, stream, traffic
 
 warnings.filterwarnings("ignore", message=".*IProgress not found.*")
 CSS = ".gradio-container {max-width: 1250px !important}"
@@ -128,6 +128,30 @@ def spend_view(asynchronous, idempotent, per_day):
 
 LEVERS = ["routing", "prefix_cache", "semantic_cache", "single_flight", "fallback", "breaker", "shedding", "fair",
           "summarise_history"]
+
+
+def latency_view(parallel, constrained, compressed, optimised, output_tokens):
+    r = latency.AS_BUILT
+    if parallel:
+        r = replace(r, parallel=True)
+    if constrained:
+        r = replace(r, output_tokens=int(output_tokens))
+    if compressed:
+        r = replace(r, history_tokens=latency.COMPRESSED.history_tokens, policy_tokens=latency.COMPRESSED.policy_tokens)
+    if optimised:
+        r = replace(r, instructions_tokens=latency.OPTIMISED.instructions_tokens,
+                    cached_tokens=latency.OPTIMISED.cached_tokens)
+    r = replace(r, label="yours")
+    p = latency.percentiles(r)
+    ok = (p["whole p50"] <= latency.TARGET_P50 and p["whole p95"] <= latency.TARGET_P95
+          and p["first words p95"] <= latency.TARGET_FIRST)
+    info = (f"**Whole answer p50 {p['whole p50']} s · p95 {p['whole p95']} s · first words p95 "
+            f"{p['first words p95']} s** · {latency.cost(r) * 100:.3f}¢ an answer · "
+            f"{'✅ meets the promise' if ok else '❌ misses the promise'} (p50 ≤ {latency.TARGET_P50} s, "
+            f"p95 ≤ {latency.TARGET_P95} s, first words ≤ {latency.TARGET_FIRST} s)")
+    cp = latency.critical_path(r)
+    return (info, _df(latency.waterfall(r)), "**Critical path:** " + " → ".join(cp["path"]),
+            _df(latency.budget_check(r)), _df(latency.levers()))
 
 
 def design_view(deployments, timeout, picked, recommendation):
@@ -300,6 +324,23 @@ def build_ui():
                     f"{chips('LLM 12', 'LLM 16', 'LLM 10', 'LLM 4', 'RAG 4')}</div>")
             jw = gr.Dataframe(label="Cost per turn, one lever at a time (13)", wrap=True)
             jb.click(spend_view, [ja, ji, jd], [jinfo, jl, jbat, jg, jw])
+
+        with gr.Tab("⏱️ 8 · Find the slow step"):
+            gr.HTML(header(8))
+            gr.Markdown(back(28, 29, 30, 31, 32, 33))
+            with gr.Row():
+                lp = gr.Checkbox(False, label="Parallel calls (30)")
+                lc = gr.Checkbox(False, label="Constrained generation (31)")
+                lz = gr.Checkbox(False, label="Context compression (32)")
+                lo = gr.Checkbox(False, label="Prompt optimisation (33)")
+            lt = gr.Slider(40, 600, 130, step=10, label="Output tokens when constrained")
+            lb = gr.Button("Run 2,000 requests", variant="primary")
+            linfo = gr.Markdown()
+            lw = gr.Dataframe(label="The waterfall (28)", wrap=True)
+            lcp = gr.Markdown()
+            lbud = gr.Dataframe(label="Each step against its budget (29)", wrap=True)
+            llev = gr.Dataframe(label="Every lever, one at a time", wrap=True)
+            lb.click(latency_view, [lp, lc, lz, lo, lt], [linfo, lw, lcp, lbud, llev])
 
         with gr.Tab("🏁 Capstone · Your design"):
             gr.Markdown("Pick your levers. The salary-day simulation and the cost model run on your design, and the "

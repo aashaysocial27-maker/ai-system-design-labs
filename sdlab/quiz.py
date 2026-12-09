@@ -116,6 +116,19 @@ QUIZ = {
           "Never", "Only at night"], "b",
          "Below it, the API's pay-per-token wins; above it, rent spread over more tokens wins."),
     ],
+    8: [
+        ("Asha's answer takes 9 s at p95. Which step should you speed up first?",
+         ["The fastest step, it's easiest", "A step on the critical path: here, writing the answer (decode)",
+          "The search, it's the oldest code", "Every step by 10 %"], "b",
+         "Only the critical path sets the total. Decode alone is about 4.4 s of the 6.6 s."),
+        ("The input guardrail and the account lookup don't need each other's results. What do you do?",
+         ["Run them at the same time (parallel calls)", "Remove the guardrail", "Cache the account",
+          "Use a bigger model"], "a", "Parallel calls cut about 0.65 s from the critical path for free."),
+        ("Which lever cut the most seconds, and why?",
+         ["Prompt optimisation, the prompt is long", "Constrained generation: fewer output tokens, and each one "
+          "is written one at a time", "Context compression, it saves the most tokens", "A faster network"], "b",
+         "Output tokens cost about 12 ms each; input tokens about 0.07 ms. Compression and trimming mostly save money."),
+    ],
 }
 
 

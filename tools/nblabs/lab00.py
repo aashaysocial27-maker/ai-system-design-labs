@@ -19,11 +19,11 @@ minute of the month, 35 chats arrive a second, and **Provider A stops answering*
 At 09:01 Asha types: *"I was charged twice for my electricity bill. Can I get a refund?"*
 
 This lab runs that minute twice: once with the app as the RAG track built it, once with the system this track
-designs. The next seven labs build the second one, step by step.
+designs. The next eight labs build the second one, step by step.
 
-> ### 🗺️ The seven steps of this track
+> ### 🗺️ The eight steps of this track
 > **1** Arrive · **2** Gateway & route · **3** Budget & cache · **4** Serve the model · **5** Stream back ·
-> **6** Survive failure · **7** Scale & spend · then the **capstone**: your design, priced and proven.
+> **6** Survive failure · **7** Scale & spend · **8** Find the slow step · then the **capstone**: your design, priced and proven.
 
 {concepts.back_box(13, 2, 18)}
 """),

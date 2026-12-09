@@ -17,9 +17,9 @@ from sdlab import (bridge, budget, capstone, checks, concepts, edge, gateway, pr
 # ------------------------------------------------------------------ the course itself
 def test_concepts_and_back_links():
     concepts.check()
-    assert sorted(i for lab in concepts.LABS.values() for i in lab[2]) == list(range(1, 28))
-    new_in_track = {14, 1, 20, 8, 9, 19}
-    for i in range(1, 28):
+    assert sorted(i for lab in concepts.LABS.values() for i in lab[2]) == list(range(1, 34))
+    new_in_track = {14, 1, 20, 8, 9, 19, 29}
+    for i in range(1, 34):
         assert bool(concepts.BACK.get(i)) == (i not in new_in_track), i
     box = concepts.back_box(2, 12)
     assert "From earlier tracks" in box and "colab.research.google.com" in box
@@ -35,7 +35,7 @@ def test_back_links_point_only_at_earlier_tracks():
 
 
 def test_quiz():
-    for lab in range(0, 8):
+    for lab in range(0, 9):
         assert len(quiz.QUIZ[lab]) == 3
         assert quiz.check(lab, quiz.answers(lab)) == 3
 
@@ -154,3 +154,14 @@ def test_playground_views_and_build():
     assert "First words" in P.stream_view(0.8, "haiku", "hi")[0]
     assert "HelpDesk" in P.design_view(5, 3, P.LEVERS, "")
     P.launch()
+
+
+def test_latency_story():
+    from sdlab import latency, playground
+    rows = latency.levers()
+    assert rows[0]["meets targets"] is False and rows[-1]["meets targets"] is True
+    assert rows[0]["whole p95 (s)"] > 2 * rows[-1]["whole p95 (s)"]
+    assert latency.critical_path(latency.AS_BUILT)["total (s)"] > latency.critical_path(latency.PARALLEL)["total (s)"]
+    over = [b["step"] for b in latency.budget_check() if not b["ok"]]
+    assert "write the answer (decode)" in over
+    assert "✅" in playground.latency_view(True, True, True, True, 130)[0]

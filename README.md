@@ -1,6 +1,6 @@
 # AI System Design Labs
 
-Hands-on labs for the **27 AI System Design concepts** in the AI System Design decks: eight Colab notebooks, one per
+Hands-on labs for the **33 AI System Design concepts** in the AI System Design decks: nine Colab notebooks, one per
 step from a customer's message to the bill, a capstone that puts them together, and the **AI System Design
 Playground**, an app where you change one design lever (a timeout, a cache threshold, a circuit breaker) and watch
 what happens at 09:00 on salary day.
@@ -25,7 +25,8 @@ Then an end-to-end build puts the three together.
 | 5 | Stream back | 3 Streaming responses · 4 Time to first token | [open in Colab](https://colab.research.google.com/github/aashaysocial27-maker/ai-system-design-labs/blob/main/notebooks/05_stream_back.ipynb) | [guide](docs/guides/lab05_for_managers.md) |
 | 6 | Survive failure | 7 Provider rate limits · 8 Timeouts · 9 Circuit breakers · 15 Model fallbacks · 19 Load shedding | [open in Colab](https://colab.research.google.com/github/aashaysocial27-maker/ai-system-design-labs/blob/main/notebooks/06_survive_failure.ipynb) | [guide](docs/guides/lab06_for_managers.md) |
 | 7 | Scale & spend | 10 Async job pipelines · 27 Batch inference · 26 GPU vs API cost · 13 Cost optimization | [open in Colab](https://colab.research.google.com/github/aashaysocial27-maker/ai-system-design-labs/blob/main/notebooks/07_scale_and_spend.ipynb) | [guide](docs/guides/lab07_for_managers.md) |
-| 8 | **Capstone** | design HelpDesk for a million turns a day; prove it on salary day; the one-page summary | [open in Colab](https://colab.research.google.com/github/aashaysocial27-maker/ai-system-design-labs/blob/main/notebooks/08_capstone.ipynb) | [reading guide](docs/guides/capstone_for_managers.md) |
+| 8 | Find the slow step | 28 Latency waterfall · 29 Latency budgets · 30 Parallel calls · 31 Constrained generation · 32 Context compression · 33 Prompt optimisation for speed | [open in Colab](https://colab.research.google.com/github/aashaysocial27-maker/ai-system-design-labs/blob/main/notebooks/08_find_the_slow_step.ipynb) | [guide](docs/guides/lab08_for_managers.md) |
+| 9 | **Capstone** | design HelpDesk for a million turns a day; prove it on salary day; the one-page summary | [open in Colab](https://colab.research.google.com/github/aashaysocial27-maker/ai-system-design-labs/blob/main/notebooks/09_capstone.ipynb) | [reading guide](docs/guides/capstone_for_managers.md) |
 
 Running it for a group? See the [facilitator guide](docs/facilitator_guide.md), the [quick checks](docs/quizzes.md)
 ([answers](docs/quiz_answers.md)) and the [concept list](docs/concepts.md).

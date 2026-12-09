@@ -162,3 +162,23 @@ Three questions per lab. Answers: [quiz_answers.md](quiz_answers.md).
    - c) Above the break-even volume (about 540,000 messages a day here), if you can run it well
    - d) Always
 
+## Lab 8
+
+1. Asha's answer takes 9 s at p95. Which step should you speed up first?
+   - a) The fastest step, it's easiest
+   - b) Every step by 10 %
+   - c) A step on the critical path: here, writing the answer (decode)
+   - d) The search, it's the oldest code
+
+2. The input guardrail and the account lookup don't need each other's results. What do you do?
+   - a) Use a bigger model
+   - b) Remove the guardrail
+   - c) Cache the account
+   - d) Run them at the same time (parallel calls)
+
+3. Which lever cut the most seconds, and why?
+   - a) Constrained generation: fewer output tokens, and each one is written one at a time
+   - b) Context compression, it saves the most tokens
+   - c) Prompt optimisation, the prompt is long
+   - d) A faster network
+

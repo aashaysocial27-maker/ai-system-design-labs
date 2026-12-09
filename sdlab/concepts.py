@@ -1,4 +1,4 @@
-"""The 27 AI System Design concepts, the 7 steps (one lab each), the 6 chains, and the links back to the earlier
+"""The 33 AI System Design concepts, the 8 steps (one lab each), the 6 chains, and the links back to the earlier
 tracks.
 
 Numbers follow the AI System Design decks (Beginners, Intermediate, Advanced). "SD 18" is concept 18 of this track;
@@ -48,6 +48,12 @@ CONCEPTS: dict[int, tuple[str, int, str]] = {
     25: ("Speculative decoding", 4, "A small model guesses ahead; the big model checks several words at once."),
     26: ("GPU vs API cost", 7, "Rent a model per token, or run it yourself on GPUs paid by the hour."),
     27: ("Batch inference", 7, "Send many requests together to run later, at a lower price."),
+    28: ("Latency waterfall", 8, "Time every step of one request on one timeline, to see where the seconds go."),
+    29: ("Latency budgets", 8, "Split the promised wait into a budget per step, each with an owner."),
+    30: ("Parallel calls", 8, "Run steps that don't depend on each other at the same time."),
+    31: ("Constrained generation", 8, "Ask for a short, structured answer: fewer output tokens, a shorter wait."),
+    32: ("Context compression", 8, "Send fewer input tokens: summarise history, keep only the passage that answers."),
+    33: ("Prompt optimisation for speed", 8, "Trim the instructions and put the stable part first, so more is cached."),
 }
 
 # lab: (title, the question it answers, concept ids in deck order, notebook name)
@@ -64,6 +70,8 @@ LABS: dict[int, tuple[str, str, list[int], str]] = {
     6: ("Survive failure", "What if a provider is full, slow or down?", [7, 8, 9, 15, 19], "06_survive_failure"),
     7: ("Scale & spend", "What can wait, where should models run, and what does it all cost?", [10, 27, 26, 13],
         "07_scale_and_spend"),
+    8: ("Find the slow step", "Where do Asha's seconds go, and which change makes the answer arrive sooner?",
+        [28, 29, 30, 31, 32, 33], "08_find_the_slow_step"),
 }
 
 CHAINS = {
@@ -73,6 +81,7 @@ CHAINS = {
     "Serving": [21, 22, 23, 24, 25],
     "Resilience": [7, 8, 9, 15, 19],
     "Cost": [10, 27, 26, 13],
+    "Speed": [28, 29, 30, 31, 32, 33],
 }
 CHAIN_LINES = {
     "Traffic": "How a request finds its way to the right model.",
@@ -81,8 +90,9 @@ CHAIN_LINES = {
     "Serving": "How one GPU serves many users at once.",
     "Resilience": "What happens when a provider is slow, full or down.",
     "Cost": "Spending less without making users wait.",
+    "Speed": "Measure where the time goes, then cut the step that sets the total.",
 }
-LAB_COLOURS = {1: "#0f766e", 2: "#2563eb", 3: "#7c3aed", 4: "#c026d3", 5: "#dc2626", 6: "#d97706", 7: "#059669"}
+LAB_COLOURS = {1: "#0f766e", 2: "#2563eb", 3: "#7c3aed", 4: "#c026d3", 5: "#dc2626", 6: "#d97706", 7: "#059669", 8: "#be123c"}
 
 # SD concept -> [(track, earlier concept id, how this concept uses it)]. Only the earlier concepts each one really
 # uses. Concepts with no entry are new in this track (CDNs, load balancing, single-flight, load shedding...).
@@ -117,6 +127,14 @@ BACK: dict[int, list[tuple[str, int, str]]] = {
     27: [("LLM", 12, "batch prices are about half the normal token price")],
     26: [("LLM", 21, "running it yourself needs an open model"),
          ("LLM", 25, "a quantized model fits on fewer, cheaper GPUs")],
+    28: [("RAG", 11, "every retrieval step (rewrite, search, rerank) is a bar on the waterfall")],
+    30: [("RAG", 16, "the query rewrite and the account lookup don't need each other, so they can overlap")],
+    31: [("LLM", 9, "structured outputs make the answer short and parseable: fewer tokens to write"),
+         ("LLM", 2, "the model writes one token at a time, so output length sets most of the wait")],
+    32: [("LLM", 4, "the context window is what you're filling; fewer tokens are faster to read"),
+         ("RAG", 19, "parent-child retrieval sends the section that answers, not the whole policy")],
+    33: [("LLM", 10, "a cached prefix is read at a tenth of the price and faster"),
+         ("LLM", 11, "the cache only works if the stable part comes first")],
     13: [("LLM", 12, "cost per answer is tokens times price"),
          ("RAG", 3, "smaller, better chunks are fewer tokens on every answer")],
 }
@@ -205,9 +223,9 @@ def map_html(highlight=()) -> str:
 
 
 def check() -> None:
-    assert sorted(CONCEPTS) == list(range(1, 28))
-    assert sorted(i for ids in CHAINS.values() for i in ids) == list(range(1, 28))
-    assert sorted(i for _, _, ids, _ in LABS.values() for i in ids) == list(range(1, 28))
+    assert sorted(CONCEPTS) == list(range(1, 34))
+    assert sorted(i for ids in CHAINS.values() for i in ids) == list(range(1, 34))
+    assert sorted(i for _, _, ids, _ in LABS.values() for i in ids) == list(range(1, 34))
     for i, (_, step, _) in CONCEPTS.items():
         assert i in LABS[step][2], i
     for i, refs in BACK.items():

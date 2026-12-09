@@ -88,3 +88,14 @@
 3. When does running the triage model on your own GPUs beat the API?
    **c) Above the break-even volume (about 540,000 messages a day here), if you can run it well**. Below it, the API's pay-per-token wins; above it, rent spread over more tokens wins.
 
+## Lab 8
+
+1. Asha's answer takes 9 s at p95. Which step should you speed up first?
+   **c) A step on the critical path: here, writing the answer (decode)**. Only the critical path sets the total. Decode alone is about 4.4 s of the 6.6 s.
+
+2. The input guardrail and the account lookup don't need each other's results. What do you do?
+   **d) Run them at the same time (parallel calls)**. Parallel calls cut about 0.65 s from the critical path for free.
+
+3. Which lever cut the most seconds, and why?
+   **a) Constrained generation: fewer output tokens, and each one is written one at a time**. Output tokens cost about 12 ms each; input tokens about 0.07 ms. Compression and trimming mostly save money.
+

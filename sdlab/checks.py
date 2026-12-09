@@ -127,3 +127,30 @@ def check_breakeven(fn):
     cases = [(3024, 0.0001875), (3000, 0.001), (1500, 0.0005), (6048, 0.0001875)]
     return _run(fn, ref_breakeven, cases, "breakeven",
                 "messages a day at which the API's monthly bill equals the GPUs' monthly rent.", close=1e-6)
+
+
+# ------------------------------------------------------------------ Lab 8 · Find the slow step
+def ref_decode_seconds(tokens: int, tokens_per_second: float) -> float:
+    return tokens / tokens_per_second
+
+
+def check_decode_seconds(fn):
+    cases = [(350, 80), (130, 80), (60, 80), (500, 50), (1, 100)]
+    return _run(fn, ref_decode_seconds, cases, "decode_seconds",
+                "the model writes one token at a time: tokens ÷ tokens a second.", close=1e-6)
+
+
+def ref_finish_time(takes: dict, needs: dict) -> float:
+    end = {}
+    for step in takes:   # steps are listed in an order where every step comes after what it needs
+        end[step] = max((end[d] for d in needs[step]), default=0.0) + takes[step]
+    return max(end.values())
+
+
+def check_finish_time(fn):
+    cases = [({"a": 1.0, "b": 2.0, "c": 0.5}, {"a": [], "b": ["a"], "c": ["b"]}),
+             ({"a": 1.0, "b": 2.0, "c": 0.5}, {"a": [], "b": [], "c": ["a", "b"]}),
+             ({"a": 0.1, "b": 0.4, "c": 0.3, "d": 1.0}, {"a": [], "b": ["a"], "c": ["a"], "d": ["b", "c"]}),
+             ({"a": 3.0, "b": 0.2}, {"a": [], "b": []})]
+    return _run(fn, ref_finish_time, cases, "finish_time",
+                "a step starts when everything it needs has ended; the answer is the latest end.", close=1e-6)
