@@ -1,6 +1,6 @@
 # Lab 1 · Arrive · a 15-minute guide for managers
 
-**Concepts covered:** 14 CDN · 2 Load balancing · 3 Multi-tenant isolation
+**Concepts covered:** 1 CDN · 2 Load balancing · 3 Multi-tenant isolation
 **You need:** the playground link. No key.
 
 ## Why this matters to you
