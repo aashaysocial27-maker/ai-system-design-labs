@@ -1,5 +1,5 @@
-"""Lab 6 · Survive failure: provider rate limits (7), timeouts (8), circuit breakers (9), model fallbacks (15),
-load shedding (19)."""
+"""Lab 6 · Survive failure: provider rate limits (19), timeouts (20), circuit breakers (21), model fallbacks (22),
+load shedding (23)."""
 from nbcommon import SETUP, code, colab_badge, concept_header, concept_tag, md, playground, quick_check
 
 NAME = "06_survive_failure"
@@ -23,7 +23,7 @@ customer chats in the simulator from Lab 0.
     code('''from sdlab import checks, resilience, traffic
 # What: Load the course helpers: checks, resilience tools and the traffic simulator. Why: providers fail and get busy; the service must keep answering anyway.'''),
     md(f"""
-## Part A · Too much for one deployment {concept_tag(7)}
+## Part A · Too much for one deployment {concept_tag(19)}
 
 Providers cap tokens per minute per deployment (here 2 M). Without routing, every salary-day request goes to the mid
 model: about 10.4 M tokens a minute at the peak.
@@ -34,7 +34,7 @@ model: about 10.4 M tokens a minute at the peak.
 Over the limit, the provider refuses with **429 Too Many Requests**. Spreading over five deployments (or regions, or
 keys) almost covers the peak; routing (Lab 2) and caching (Lab 3) cover the rest.
 
-## Part B · One safety net at a time """ + concept_tag(8, 15, 9, 19) + """
+## Part B · One safety net at a time """ + concept_tag(20, 22, 21, 23) + """
 
 Labs 1-5 are in place (routing, caches, budgets). Now Provider A hangs from 09:00:
 """),
@@ -46,12 +46,12 @@ Read it row by row:
 
 1. **No safety nets.** One deployment, wait 30 s: a third of chats fail, and the 99th percentile waits 29 s.
 2. **+ 5 deployments.** Fewer 429s, but the chats sent to Provider A still hang for 30 s before an error.
-3. **+ a 3 s timeout** (8). Same failures, found out in 3 s instead of 30.
-4. **+ fall back to Provider B** (15). Everyone is answered, but the 95th percentile is 3.7 s: each chat sent to A
+3. **+ a 3 s timeout** (20). Same failures, found out in 3 s instead of 30.
+4. **+ fall back to Provider B** (22). Everyone is answered, but the 95th percentile is 3.7 s: each chat sent to A
    waits 3 s first.
-5. **+ circuit breaker** (9). After 5 failures in a row the breaker *opens* and A isn't called at all; 95th
+5. **+ circuit breaker** (21). After 5 failures in a row the breaker *opens* and A isn't called at all; 95th
    percentile 0.9 s, under the target.
-6. **+ load shedding** (19). When the queue is long, low-priority work (suggested replies, summaries) is dropped or
+6. **+ load shedding** (23). When the queue is long, low-priority work (suggested replies, summaries) is dropped or
    deferred first. Customer chats are unchanged; 212 background jobs are shed, and model calls drop.
 
 The breaker on salary day: open within 5 seconds, tested every 30 s (half-open), and opened again while A is down.
@@ -59,7 +59,7 @@ The breaker on salary day: open within 5 seconds, tested every 30 s (half-open),
     code('''display(pd.DataFrame(traffic.breaker_log(traffic.simulate(traffic.DESIGNED))[:6]))
 # What: Show the first 6 times the circuit breaker opened or closed in the simulated day. Why: see it stop calls to a failing provider and try again later.'''),
     md(f"""
-## Part C · How long to wait? {concept_tag(8)}
+## Part C · How long to wait? {concept_tag(20)}
 
 With a fallback but no breaker: a long timeout makes customers wait; a very short one also abandons healthy calls
 that were just slow (Provider B sometimes takes over 0.7 s to start), so some chats fail.
@@ -69,7 +69,7 @@ that were just slow (Provider B sometimes takes over 0.7 s to start), so some ch
     md(f"""
 Pick the timeout from the healthy provider's own 99th percentile, plus a margin; let the breaker do the rest.
 
-## Part D · Build the breaker's rule {concept_tag(9)}
+## Part D · Build the breaker's rule {concept_tag(21)}
 
 **✏️ Exercise 1.** Write `should_open(recent, fails=5)`. `recent` is the list of calls so far (`True` = worked,
 `False` = failed). Look only at the last 10; open when the failures among them reach `fails`.

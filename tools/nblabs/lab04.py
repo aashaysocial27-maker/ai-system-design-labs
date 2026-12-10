@@ -1,5 +1,5 @@
-"""Lab 4 · Serve the model: throughput vs latency (21), continuous batching (22), PagedAttention (23),
-speculative decoding (24), vLLM (25)."""
+"""Lab 4 · Serve the model: throughput vs latency (12), vLLM (13), continuous batching (14), PagedAttention (15),
+speculative decoding (16)."""
 from nbcommon import SETUP, code, colab_badge, concept_header, concept_tag, md, playground, quick_check
 
 NAME = "04_serve_the_model"
@@ -23,7 +23,7 @@ that make it fast. The numbers come from a simple model of one GPU writing token
     code('''from sdlab import checks, serve
 # What: Load the course helpers: checks and the model-serving simulator. Why: running your own model means sizing GPUs, which this lets you do on paper.'''),
     md(f"""
-## Part A · More at once, each a bit slower {concept_tag(21)}
+## Part A · More at once, each a bit slower {concept_tag(12)}
 
 The model writes one token per step for every conversation in the batch. A step with 32 conversations takes only a
 little longer than a step with one, so the GPU makes far more tokens a second, and each user gets theirs a bit
@@ -35,7 +35,7 @@ slower.
 From 1 to 32 conversations: the GPU goes from about 80 to 1,600 tokens a second; each user from about 80 to 50.
 Choose the batch size by the slowest speed users will accept.
 
-## Part B · Don't wait for the slowest reply """ + concept_tag(22) + """
+## Part B · Don't wait for the slowest reply """ + concept_tag(14) + """
 
 400 requests at 4 a second. **Static batching** starts a batch and waits for its longest reply before taking anyone
 new. **Continuous batching** lets a request join at the next step and leave when it's done.
@@ -45,7 +45,7 @@ new. **Continuous batching** lets a request join at the next step and leave when
     md(f"""
 The median wait for the first token drops from about 20 s to about 0.1 s, and the GPU makes more tokens too.
 
-## Part C · Memory for the KV cache {concept_tag(23)}
+## Part C · Memory for the KV cache {concept_tag(15)}
 
 Every token in a conversation keeps its keys and values in GPU memory (the KV cache). Here that's 128 KB a token.
 Reserving room for the longest possible conversation (4,608 tokens) wastes most of it; **PagedAttention** hands out
@@ -58,7 +58,7 @@ print("KV cache per token:", serve.kv_bytes_per_token() // 1024, "KB (32 layers 
     md(f"""
 About 36 → 121 conversations on the same GPU: that's what lets continuous batching keep the batch full.
 
-## Part D · Guess ahead {concept_tag(24)}
+## Part D · Guess ahead {concept_tag(16)}
 
 A small **draft** model guesses the next `k` tokens; the big model checks all of them in one step and keeps the
 guesses up to the first wrong one, plus one token of its own. If each guess is right with probability `alpha`, a
@@ -96,7 +96,7 @@ display(pd.DataFrame(serve.speculative_trace()))
 The speed-up includes the draft model's own cost: guessing 8 when the draft is often wrong is slower than guessing 4.
 The reply is **exactly** what the big model would have written; only the speed changes.
 
-## Part E · All of it in one server {concept_tag(25)}
+## Part E · All of it in one server {concept_tag(13)}
 
 **vLLM** is an open-source server that does continuous batching, PagedAttention and speculative decoding for you.
 The code below needs a GPU runtime (in Colab: Runtime → Change runtime type → T4 GPU) and isn't run here.

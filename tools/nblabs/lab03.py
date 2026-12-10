@@ -1,5 +1,5 @@
-"""Lab 3 · Budget & cache: token budgets (5), context window management (6), prefix caching (18), semantic
-caching (17), single-flight (20)."""
+"""Lab 3 · Budget & cache: token budgets (7), context window management (8), prefix caching (9), semantic
+caching (10), single-flight (11)."""
 from nbcommon import SETUP, code, colab_badge, concept_header, concept_tag, md, playground, quick_check
 
 NAME = "03_budget_and_cache"
@@ -23,7 +23,7 @@ instead of done again.
     code('''from sdlab import budget, checks, prices
 # What: Load the course helpers: token budgets, checks and prices. Why: every token sent is paid for, on every turn.'''),
     md(f"""
-## Part A · What fits in the window? {concept_tag(6, 5)}
+## Part A · What fits in the window? {concept_tag(8, 7)}
 
 Asha chatted 25 turns yesterday about a trip abroad. HelpDesk allows **8,000 input tokens** a request (a token
 budget). Three ways to include her history:
@@ -48,7 +48,7 @@ Budgets work per **tenant** too: each has a daily token quota, warned at 80% and
     print(f"Retail used {used / 1e9:.1f}B of 3B tokens today:", budget.tenant_day(used, 3e9))
     # What: Print what the gateway does at each level. Why: warn early, slow down, then stop at the limit.'''),
     md(f"""
-## Part B · Read the same instructions once {concept_tag(18)}
+## Part B · Read the same instructions once {concept_tag(9)}
 
 The 3,000 instruction tokens are identical for every customer. **Prefix caching** reuses an identical *start* of the
 prompt: cached tokens cost 10% and skip most of the reading. Order matters:
@@ -88,7 +88,7 @@ else:
     print("No Claude key: skipped. The table above shows the same effect with the decks' prices.")
     # What: Otherwise say it was skipped. Why: the table above shows the same effect with list prices.'''),
     md(f"""
-## Part C · Reuse whole answers {concept_tag(17)}
+## Part C · Reuse whole answers {concept_tag(10)}
 
 Many questions repeat: *"Andheri branch timings?"*, *"what time does andheri branch open"*. A **semantic cache**
 looks questions up by meaning (embeddings, from the RAG track) and returns a stored answer when one is close enough.
@@ -106,7 +106,7 @@ helps a little; requiring **names and numbers to match** (branches, products, op
 With the guard there are no wrong hits up to 0.9. A wrong answer from a cache is worse than no cache: start strict.
 (The personal check is cautious: *"Do I pay to report a double payment?"* is treated as personal and never cached.)
 
-## Part D · 300 people, one question {concept_tag(20)}
+## Part D · 300 people, one question {concept_tag(11)}
 
 At 09:00, 300 people ask *"Has my salary been credited yet?"* within a second. If it's a general answer (*"Salaries
 from ExampleCorp are credited at 09:30"*), **single-flight** lets the first request call the model and the other

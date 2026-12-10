@@ -9,7 +9,7 @@
    **a) One deployment's rate limit, and a provider that hung for 30 s with no plan B**. Demand was about 10 M tokens a minute against a 2 M limit, and Provider A accepted requests and never answered.
 
 3. Which earlier concept does almost every cost number in this track rest on?
-   **c) LLM 12, token pricing: cost is tokens × price**. Routing, caching and shorter prompts all work by changing tokens or their price.
+   **c) LLM 13, token pricing: cost is tokens × price**. Routing, caching and shorter prompts all work by changing tokens or their price.
 
 ## Lab 1
 
@@ -20,7 +20,7 @@
    **a) The dead server fails requests instantly, so it always looks least busy**. A 'black hole' server: fast failure looks like spare capacity. Health checks take it out of the pool.
 
 3. Business banking starts 3,000 summaries at 09:00. What keeps Asha's chat fast?
-   **a) Per-tenant fair queuing and token budgets (SD 11, 5)**. In one shared line Retail waited over a minute; with a line and a share per tenant, under 0.1 s.
+   **a) Per-tenant fair queuing and token budgets (SD 3, 7)**. In one shared line Retail waited over a minute; with a line and a share per tenant, under 0.1 s.
 
 ## Lab 2
 
@@ -36,7 +36,7 @@
 ## Lab 3
 
 1. Which order lets the prefix cache work?
-   **b) Stable instructions first, then the chat, then the question**. The cache reuses an identical start of the prompt (LLM 11). Anything that changes per request goes last.
+   **b) Stable instructions first, then the chat, then the question**. The cache reuses an identical start of the prompt (LLM 18). Anything that changes per request goes last.
 
 2. The semantic cache matched 'When does the Bandra branch open?' to an Andheri answer. What fixes it?
    **d) Requiring names and numbers to match, and a high threshold**. Meaning alone isn't enough: places, products and numbers must match exactly.
@@ -53,7 +53,7 @@
    **d) A new request joins at the next step instead of waiting for the longest reply in the batch to finish**. Static batches end together; continuous batches let requests join and leave every step.
 
 3. What does PagedAttention save?
-   **a) KV-cache memory reserved for tokens a conversation never uses (LLM 17)**. Pages are handed out as conversations grow: about 36 → 121 conversations on the same GPU here.
+   **a) KV-cache memory reserved for tokens a conversation never uses (LLM 16)**. Pages are handed out as conversations grow: about 36 → 121 conversations on the same GPU here.
 
 ## Lab 5
 
@@ -64,7 +64,7 @@
    **b) It grows from about 0.26 s to about 1.2 s: queues explode near 100%**. Wait = service × ρ/(1−ρ). Keep utilisation below about 80% to hold the 1 s target.
 
 3. Which part of Asha's 0.6 s did prefix caching shorten?
-   **b) Reading the prompt (prefill): only 1,840 fresh tokens**. Cached tokens don't need reading again; it also cut their price to 10% (LLM 10).
+   **b) Reading the prompt (prefill): only 1,840 fresh tokens**. Cached tokens don't need reading again; it also cut their price to 10% (LLM 17).
 
 ## Lab 6
 

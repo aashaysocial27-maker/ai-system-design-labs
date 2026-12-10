@@ -234,7 +234,7 @@ PROMPT_OPTIMISATION = [  # (change, effect)
     ("Cut instructions from 3,000 to 1,800 tokens", "remove repeated rules and examples the model no longer needs; "
                                                      "re-run the test set to prove nothing broke"),
     ("Put the stable part first, the changing part last", "the whole instruction block becomes a cacheable prefix "
-                                                          "(LLM concept 11), read at a tenth of the price"),
+                                                          "(LLM concept 18), read at a tenth of the price"),
     ("Ask for the answer first, reasons only if needed", "fewer output tokens before the useful part"),
     ("Use the small model for the rewrite and the guardrail", "already done: those steps are 0.3-0.4 s, not 1 s"),
 ]

@@ -46,7 +46,7 @@ def back(*ids: int) -> str:
 
 
 def chips(*refs: str) -> str:
-    """Inline links to earlier concepts, e.g. chips('LLM 12', 'RAG 3')."""
+    """Inline links to earlier concepts, e.g. chips('LLM 13', 'RAG 3')."""
     out = []
     for r in refs:
         track, cid = r.split()
@@ -196,7 +196,7 @@ def build_ui():
 
         with gr.Tab("🌉 0 · From RAG to production"):
             gr.Markdown(f"**Lab 0.** {bridge.STORY}")
-            gr.Markdown(back(13, 2, 18))
+            gr.Markdown(back(27, 5, 9))
             sb = gr.Button("Run 09:00 on salary day: naive vs designed", variant="primary")
             st = gr.Dataframe(label="Customer chats from 09:00 (Provider A hangs)", wrap=True)
             sa = gr.Dataframe(label="Asha, 09:01", wrap=True)
@@ -205,12 +205,12 @@ def build_ui():
 
         with gr.Tab("🚪 1 · Arrive"):
             gr.HTML(header(1))
-            gr.Markdown(back(14, 1, 11))
+            gr.Markdown(back(1, 2, 3))
             with gr.Row():
-                ac = gr.Checkbox(True, label="CDN for static files (14)")
-                ap = gr.Dropdown(edge.POLICIES, value="least connections", label="Load balancing (1)")
+                ac = gr.Checkbox(True, label="CDN for static files (1)")
+                ap = gr.Dropdown(edge.POLICIES, value="least connections", label="Load balancing (2)")
                 ah = gr.Checkbox(True, label="Health checks")
-                af = gr.Checkbox(True, label="Fair queue per tenant (11)")
+                af = gr.Checkbox(True, label="Fair queue per tenant (3)")
             ab = gr.Button("Run", variant="primary")
             ai = gr.Markdown()
             with gr.Row():
@@ -221,7 +221,7 @@ def build_ui():
 
         with gr.Tab("🔀 2 · Gateway & route"):
             gr.HTML(header(2))
-            gr.Markdown(back(16, 2, 12))
+            gr.Markdown(back(4, 5, 6))
             with gr.Row():
                 ga = gr.Dropdown(list(gateway.ALIASES), value="helpdesk-chat", label="Model alias")
                 gk = gr.Dropdown(["key-retail-app", "key-business", "key-examplecard", "key-stolen"],
@@ -229,10 +229,10 @@ def build_ui():
                 gd = gr.Checkbox(True, label="Provider A is down")
             gm = gr.Textbox(bridge.ASHA, label="Message")
             gb = gr.Button("Call through the gateway", variant="primary")
-            gl = gr.Dataframe(label="Gateway log (16)", wrap=True)
+            gl = gr.Dataframe(label="Gateway log (4)", wrap=True)
             gb.click(gateway_view, [ga, gm, gk, gd, session], gl)
-            gr.HTML(f"<div style='font:13px system-ui'>Routing (2) is model choice made per request"
-                    f"{chips('LLM 16', 'LLM 19')}; RAG vs fine-tuning (12){chips('RAG 1', 'LLM 23')}</div>")
+            gr.HTML(f"<div style='font:13px system-ui'>Routing (5) is model choice made per request"
+                    f"{chips('LLM 1', 'LLM 3')}; RAG vs fine-tuning (6){chips('RAG 1', 'LLM 24')}</div>")
             rq = gr.Textbox("What are your branch timings?", label="Question to route")
             rb = gr.Button("Route it")
             ri = gr.Markdown()
@@ -242,18 +242,18 @@ def build_ui():
 
         with gr.Tab("💰 3 · Budget & cache"):
             gr.HTML(header(3))
-            gr.Markdown(back(5, 6, 18, 17, 20))
+            gr.Markdown(back(7, 8, 9, 10, 11))
             with gr.Row():
                 bs = gr.Radio(["everything", "last 4 turns", "summary"], value="summary",
-                              label="Context window (6): Asha's 25 turns from yesterday")
-                bt = gr.Slider(0.7, 0.99, 0.95, step=0.01, label="Semantic cache threshold (17)")
+                              label="Context window (8): Asha's 25 turns from yesterday")
+                bt = gr.Slider(0.7, 0.99, 0.95, step=0.01, label="Semantic cache threshold (10)")
                 bg = gr.Checkbox(True, label="Names and numbers must match")
-                bl = gr.Checkbox(True, label="Single-flight (20)")
+                bl = gr.Checkbox(True, label="Single-flight (11)")
             bb = gr.Button("Run", variant="primary")
             bi = gr.Markdown()
             with gr.Row():
                 bp = gr.Dataframe(label="Prompt parts (tokens)")
-                bo = gr.Dataframe(label="Prefix caching (18): what goes first?", wrap=True)
+                bo = gr.Dataframe(label="Prefix caching (9): what goes first?", wrap=True)
             with gr.Row():
                 bw = gr.Dataframe(label="Threshold sweep", wrap=True)
                 bc = gr.Dataframe(label="15 questions through the cache", wrap=True)
@@ -262,24 +262,24 @@ def build_ui():
 
         with gr.Tab("⚙️ 4 · Serve the model"):
             gr.HTML(header(4))
-            gr.Markdown(back(21, 22, 23, 24, 25))
+            gr.Markdown(back(12, 13, 14, 15, 16))
             with gr.Row():
                 vb = gr.Slider(1, 64, 32, step=1, label="Largest batch")
                 va = gr.Slider(0.1, 0.95, 0.7, step=0.05, label="Draft model right (alpha)")
                 vk = gr.Slider(1, 8, 4, step=1, label="Guesses per step (k)")
             vbtn = gr.Button("Run", variant="primary")
             with gr.Row():
-                vc = gr.Dataframe(label="Throughput vs latency (21)")
-                vs = gr.Dataframe(label="Static vs continuous batching (22)", wrap=True)
-            vm = gr.Dataframe(label="KV-cache memory: reserved vs paged (23, 25)", wrap=True)
+                vc = gr.Dataframe(label="Throughput vs latency (12)")
+                vs = gr.Dataframe(label="Static vs continuous batching (14)", wrap=True)
+            vm = gr.Dataframe(label="KV-cache memory: reserved vs paged (15, 13)", wrap=True)
             with gr.Row():
-                vsp = gr.Dataframe(label="Speculative decoding (24)")
+                vsp = gr.Dataframe(label="Speculative decoding (16)")
                 vtr = gr.Dataframe(label="Step by step", wrap=True)
             vbtn.click(serve_view, [vb, va, vk], [vc, vs, vm, vsp, vtr])
 
         with gr.Tab("⚡ 5 · Stream back"):
             gr.HTML(header(5))
-            gr.Markdown(back(3, 4))
+            gr.Markdown(back(17, 18))
             with gr.Row():
                 su = gr.Slider(0.3, 0.98, 0.8, step=0.01, label="How busy Provider B is")
                 smod = gr.Dropdown(model_choices, value="haiku", label="Model (real streaming needs a Claude key)")
@@ -295,34 +295,34 @@ def build_ui():
 
         with gr.Tab("🛟 6 · Survive failure"):
             gr.HTML(header(6))
-            gr.Markdown(back(7, 8, 9, 15, 19))
+            gr.Markdown(back(19, 20, 21, 22, 23))
             with gr.Row():
                 fo = gr.Textbox("ok ok fail fail fail fail fail fail fail fail ok ok ok",
                                 label="What the provider would say, one call a second", scale=3)
-                ft = gr.Slider(0.5, 30, 3, step=0.5, label="Timeout to compare with 30 s (8)", scale=1)
+                ft = gr.Slider(0.5, 30, 3, step=0.5, label="Timeout to compare with 30 s (20)", scale=1)
             fb = gr.Button("Run (takes a few seconds)", variant="primary")
-            fr = gr.Dataframe(label="Provider rate limits (7)", wrap=True)
+            fr = gr.Dataframe(label="Provider rate limits (19)", wrap=True)
             fl = gr.Dataframe(label="Add one safety net at a time", wrap=True)
             with gr.Row():
                 fto = gr.Dataframe(label="Timeouts", wrap=True)
-                fbr = gr.Dataframe(label="A circuit breaker by hand (9)", wrap=True)
+                fbr = gr.Dataframe(label="A circuit breaker by hand (21)", wrap=True)
             fb.click(survive_view, [fo, ft], [fr, fl, fto, fbr])
 
         with gr.Tab("📈 7 · Scale & spend"):
             gr.HTML(header(7))
-            gr.Markdown(back(10, 27, 26, 13))
+            gr.Markdown(back(24, 25, 26, 27))
             with gr.Row():
-                ja = gr.Checkbox(True, label="Queue the jobs (10)")
+                ja = gr.Checkbox(True, label="Queue the jobs (24)")
                 ji = gr.Checkbox(True, label="Idempotency key")
                 jd = gr.Number(1_000_000, label="Triage messages a day (26)", precision=0)
             jb = gr.Button("Run", variant="primary")
             jinfo = gr.Markdown()
             jl = gr.Dataframe(label="After the reply", wrap=True)
-            jbat = gr.Dataframe(label="200,000 summaries tonight (27)", wrap=True)
+            jbat = gr.Dataframe(label="200,000 summaries tonight (25)", wrap=True)
             jg = gr.Dataframe(label="Triage model: API or own GPUs", wrap=True)
             gr.HTML(f"<div style='font:13px system-ui'>Each lever builds on an earlier one"
-                    f"{chips('LLM 12', 'LLM 16', 'LLM 10', 'LLM 4', 'RAG 4')}</div>")
-            jw = gr.Dataframe(label="Cost per turn, one lever at a time (13)", wrap=True)
+                    f"{chips('LLM 13', 'LLM 1', 'LLM 17', 'LLM 12', 'RAG 6')}</div>")
+            jw = gr.Dataframe(label="Cost per turn, one lever at a time (27)", wrap=True)
             jb.click(spend_view, [ja, ji, jd], [jinfo, jl, jbat, jg, jw])
 
         with gr.Tab("⏱️ 8 · Find the slow step"):

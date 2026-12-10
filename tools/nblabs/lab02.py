@@ -1,4 +1,4 @@
-"""Lab 2 · Gateway & route: LLM gateway (16), model routing (2), RAG vs fine-tuning (12)."""
+"""Lab 2 · Gateway & route: LLM gateway (4), model routing (5), RAG vs fine-tuning (6)."""
 from nbcommon import SETUP, code, colab_badge, concept_header, concept_tag, md, playground, quick_check
 
 NAME = "02_gateway_and_route"
@@ -22,7 +22,7 @@ which model each question deserves; and **RAG vs fine-tuning** decides where Exa
     code('''from sdlab import bridge, checks, gateway, prices
 # What: Load the course helpers: the bridge, checks, the AI gateway and prices. Why: a gateway is the one place every model call goes through.'''),
     md(f"""
-## Part A · One front door {concept_tag(16)}
+## Part A · One front door {concept_tag(4)}
 
 Apps ask for an **alias** such as `helpdesk-chat`, never a provider. The gateway maps the alias to a list of
 targets, finds the tenant from the API key, checks the tenant's token budget, calls the first target that works
@@ -49,7 +49,7 @@ One place to change a provider, rotate a key, cap a tenant and see every call. T
 the "offline" reader answers; add a Claude or OpenAI key in the setup cell for real answers through the same
 gateway.)
 
-## Part B · The cheapest model that can handle it """ + concept_tag(2) + """
+## Part B · The cheapest model that can handle it """ + concept_tag(5) + """
 
 ExampleBank's 40 test questions, answered by the small, mid and reasoning models, and by a **router** that sends
 money questions (charges, refunds, fees, disputes) to the mid model, comparisons and plans to the reasoning model,
@@ -97,7 +97,7 @@ for name, mix in {"all mid": {"mid": 1.0}, "decks' mix": prices.MIX}.items():
     print(f"{name:12} {prices.cents(c):>6} a turn  ${prices.monthly(c):>9,.0f} a month")
     # What: Print it per turn and per month. Why: the saving finance will see.'''),
     md(f"""
-## Part C · Where do the policies live? {concept_tag(12)}
+## Part C · Where do the policies live? {concept_tag(6)}
 
 ExampleBank's fee table and reversal times change most months. On 1 September, POL-12 v7 cut duplicate-payment
 reversals from 7 working days to 5. A model fine-tuned in August still says 7.

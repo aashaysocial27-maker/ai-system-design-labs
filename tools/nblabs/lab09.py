@@ -18,11 +18,11 @@ Provider A down**, price it at a million turns a day, and write the one-page sum
 The design is saved to `helpdesk_design.json`, which the end-to-end build reads next.
 
 > ### 🎯 Concepts used
-> All eight steps: **1** arrive (14, 1, 11) · **2** gateway & route (16, 2, 12) · **3** budget & cache (5, 6, 18,
-> 17, 20) · **4** serve (21-25) · **5** stream (3, 4) · **6** survive failure (7, 8, 9, 15, 19) · **7** scale &
-> spend (10, 27, 26, 13) · **8** find the slow step (28-33).
+> All eight steps: **1** arrive (1, 2, 3) · **2** gateway & route (4, 5, 6) · **3** budget & cache (5, 6, 18,
+> 17, 20) · **4** serve (12-16) · **5** stream (17, 18) · **6** survive failure (19, 20, 21, 22, 23) · **7** scale &
+> spend (24, 25, 26, 27) · **8** find the slow step (28-33).
 
-{concepts.back_box(13, 2, 18, 15)}
+{concepts.back_box(27, 5, 9, 22)}
 
 | Step | You do | Time |
 |---|---|---|

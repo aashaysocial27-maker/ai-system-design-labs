@@ -1,4 +1,4 @@
-"""Lab 1 · Arrive: CDN (14), load balancing (1), multi-tenant isolation (11)."""
+"""Lab 1 · Arrive: CDN (1), load balancing (2), multi-tenant isolation (3)."""
 from nbcommon import SETUP, code, colab_badge, concept_header, concept_tag, md, playground, quick_check
 
 NAME = "01_arrive"
@@ -21,7 +21,7 @@ ExampleCard all share HelpDesk). Get these wrong and the model's speed doesn't m
     code('''from sdlab import checks, edge
 # What: Load the course helpers: checks and the edge tools (CDN, load balancer, tenants). Why: the edge is the first thing every customer request meets.'''),
     md(f"""
-## Part A · Static files from nearby {concept_tag(14)}
+## Part A · Static files from nearby {concept_tag(1)}
 
 The chat screen is six files that never change between customers (scripts, styles, fonts, a logo). From the data
 centre each file is a 200 ms round trip; from a **CDN** edge server in Mumbai, 20 ms. Asha's messages and answers
@@ -35,7 +35,7 @@ are personal and still go to the data centre.
 display(pd.DataFrame(edge.page_load()["files"]))
 # What: Show each file the page loads. Why: see which files a CDN speeds up.'''),
     md(f"""
-## Part B · Spreading the chats {concept_tag(1)}
+## Part B · Spreading the chats {concept_tag(2)}
 
 Six gateway servers, 35 chats a second, each chat open for about 4 s (sometimes much longer). Server 4 is
 unhealthy. Which server should each new chat go to?
@@ -77,7 +77,7 @@ each request instantly, so it never fills up. Watch:
     md(f"""
 Without health checks almost every chat fails: a **black hole**. Health checks take the server out of the pool.
 
-## Part C · Whose request is it? {concept_tag(11)}
+## Part C · Whose request is it? {concept_tag(3)}
 
 HelpDesk serves three tenants: Retail (60% of chats), Business banking (30%) and ExampleCard (10%). Each app has its
 own API key; the gateway turns the key into a tenant tag.

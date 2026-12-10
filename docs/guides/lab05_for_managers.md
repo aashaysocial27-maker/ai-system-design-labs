@@ -1,16 +1,16 @@
 # Lab 5 · Stream back · a 10-minute guide for managers
 
-**Concepts covered:** 3 Streaming responses · 4 Time to first token
+**Concepts covered:** 17 Streaming responses · 18 Time to first token
 **You need:** the playground link. A Claude key (optional) streams a real reply.
 
 ## Why this matters to you
 A reply takes about 4 seconds to write. Streamed, Asha starts reading after 0.6 s. The target: **first words in
 under 1 second for 95% of chats**.
 
-## 1 · Streamed vs not (3 min) · concept 3
+## 1 · Streamed vs not (3 min) · concept 17
 Open **⚡ 5 · Stream back** and click **Run**. Second by second: streamed, she reads; not streamed, a spinner.
 
-## 2 · Where the 0.6 s goes (4 min) · concept 4
+## 2 · Where the 0.6 s goes (4 min) · concept 18
 Network, gateway, policy lookup, the queue at the provider and reading the prompt. The biggest piece is the queue.
 
 ## 3 · Queues explode near full (3 min)

@@ -1,16 +1,16 @@
 # Lab 6 · Survive failure · a 15-minute guide for managers
 
-**Concepts covered:** 7 Provider rate limits · 8 Timeouts · 9 Circuit breakers · 15 Model fallbacks · 19 Load shedding
+**Concepts covered:** 19 Provider rate limits · 20 Timeouts · 21 Circuit breakers · 22 Model fallbacks · 23 Load shedding
 **You need:** the playground link. No key.
 
 ## Why this matters to you
 Providers fail. The worst failure isn't an error: it's a provider that accepts requests and never answers, so every
 customer waits before finding out.
 
-## 1 · Too much for one deployment (3 min) · concept 7
+## 1 · Too much for one deployment (3 min) · concept 19
 Open **🛟 6 · Survive failure** and click **Run**. At the peak, one deployment refuses 81% of requests; five refuse 4%.
 
-## 2 · One safety net at a time (8 min) · concepts 8, 15, 9, 19
+## 2 · One safety net at a time (8 min) · concepts 20, 22, 21, 23
 Read the ladder top to bottom, with Provider A hanging from 09:00:
 
 | Add | Customer chats answered | 95% see first words within |
@@ -24,7 +24,7 @@ Read the ladder top to bottom, with Provider A hanging from 09:00:
 
 > **Takeaway:** a fallback alone still makes everyone wait for the timeout. The breaker is what makes it fast.
 
-## 3 · The breaker by hand (4 min) · concept 9
+## 3 · The breaker by hand (4 min) · concept 21
 Type your own sequence of `ok` and `fail` and watch it open, rest, and test again.
 
 ## Questions to take back to your team

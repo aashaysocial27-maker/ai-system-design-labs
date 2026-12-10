@@ -18,12 +18,12 @@ from sdlab import (bridge, budget, capstone, checks, concepts, edge, gateway, pr
 def test_concepts_and_back_links():
     concepts.check()
     assert sorted(i for lab in concepts.LABS.values() for i in lab[2]) == list(range(1, 34))
-    new_in_track = {14, 1, 20, 8, 9, 19, 29}
+    new_in_track = {1, 2, 11, 20, 21, 23, 29}
     for i in range(1, 34):
         assert bool(concepts.BACK.get(i)) == (i not in new_in_track), i
-    box = concepts.back_box(2, 12)
+    box = concepts.back_box(5, 6)
     assert "From earlier tracks" in box and "colab.research.google.com" in box
-    assert concepts.back_box(14) == ""          # nothing earlier: no box, no re-teaching
+    assert concepts.back_box(1) == ""          # nothing earlier: no box, no re-teaching
 
 
 def test_back_links_point_only_at_earlier_tracks():
@@ -147,7 +147,7 @@ def test_capstone(tmp_path):
 # ------------------------------------------------------------------ the playground
 def test_playground_views_and_build():
     from sdlab import playground as P
-    assert "From earlier tracks" in P.back(2) and "new" in P.back(14)
+    assert "From earlier tracks" in P.back(5) and "new" in P.back(1)
     assert len(P.bridge_view()) == 3
     assert P.gateway_view("helpdesk-chat", "hi", "key-retail-app", True).iloc[-1]["sent to"] == "Provider B"
     assert "fits" in P.budget_view("summary", 0.95, True, True)[0]

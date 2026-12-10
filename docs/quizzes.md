@@ -17,9 +17,9 @@ Three questions per lab. Answers: [quiz_answers.md](quiz_answers.md).
    - d) The prompt was too long
 
 3. Which earlier concept does almost every cost number in this track rest on?
-   - a) LLM 5, temperature
-   - b) RAG 20, GraphRAG
-   - c) LLM 12, token pricing: cost is tokens × price
+   - a) LLM 19, temperature
+   - b) RAG 19, GraphRAG
+   - c) LLM 13, token pricing: cost is tokens × price
    - d) RAG 21, nDCG
 
 ## Lab 1
@@ -37,7 +37,7 @@ Three questions per lab. Answers: [quiz_answers.md](quiz_answers.md).
    - d) Dead servers have more capacity
 
 3. Business banking starts 3,000 summaries at 09:00. What keeps Asha's chat fast?
-   - a) Per-tenant fair queuing and token budgets (SD 11, 5)
+   - a) Per-tenant fair queuing and token budgets (SD 3, 7)
    - b) A bigger model
    - c) Longer timeouts
    - d) Turning off the CDN
@@ -97,7 +97,7 @@ Three questions per lab. Answers: [quiz_answers.md](quiz_answers.md).
    - d) A new request joins at the next step instead of waiting for the longest reply in the batch to finish
 
 3. What does PagedAttention save?
-   - a) KV-cache memory reserved for tokens a conversation never uses (LLM 17)
+   - a) KV-cache memory reserved for tokens a conversation never uses (LLM 16)
    - b) Training time
    - c) Prompt tokens
    - d) Network time

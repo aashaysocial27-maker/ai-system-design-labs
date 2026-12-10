@@ -1,4 +1,4 @@
-"""Lab 5 · Stream back: streaming responses (3), time to first token (4)."""
+"""Lab 5 · Stream back: streaming responses (17), time to first token (18)."""
 from nbcommon import SETUP, code, colab_badge, concept_header, concept_tag, md, playground, quick_check
 
 NAME = "05_stream_back"
@@ -21,7 +21,7 @@ appear. HelpDesk's target: **first words in under 1 second for 95% of chats**.
     code('''from sdlab import bridge, checks, stream
 # What: Load the course helpers: the bridge, checks and streaming tools. Why: how fast a reply feels matters as much as how fast it is.'''),
     md(f"""
-## Part A · Show the words as they come {concept_tag(3)}
+## Part A · Show the words as they come {concept_tag(17)}
 """),
     code('''display(pd.DataFrame(stream.simulated()))
 # What: Show a simulated reply arriving all at once versus word by word (streaming). Why: streaming shows the first words in under a second instead of after the whole reply.
@@ -41,7 +41,7 @@ if r["streamed"]:   # What: If it streamed: Why: only real calls can stream.
 else:
     print(r["note"])   # What: Otherwise print why not. Why: with no key, the offline demo can't stream.'''),
     md(f"""
-## Part B · Where the first 0.6 s goes {concept_tag(4)}
+## Part B · Where the first 0.6 s goes {concept_tag(18)}
 
 **Time to first token** is the sum of every step before the first word: network, gateway, policy lookup, the queue at
 the provider, and reading the prompt (prefill). Provider B is 80% busy.

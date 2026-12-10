@@ -1,5 +1,5 @@
-"""Lab 7 · Scale & spend: async job pipelines (10), batch inference (27), GPU vs API cost (26), cost
-optimization (13)."""
+"""Lab 7 · Scale & spend: async job pipelines (24), batch inference (25), GPU vs API cost (26), cost
+optimization (27)."""
 from nbcommon import SETUP, code, colab_badge, concept_header, concept_tag, md, playground, quick_check
 
 NAME = "07_scale_and_spend"
@@ -22,7 +22,7 @@ run**, and **what each chat turn costs**, one lever at a time.
     code('''from sdlab import checks, prices, spend
 # What: Load the course helpers: checks, prices and spending tools. Why: the design must be affordable as well as fast and reliable.'''),
     md(f"""
-## Part A · Reply first, then do the work {concept_tag(10)}
+## Part A · Reply first, then do the work {concept_tag(24)}
 
 In line, Asha waits for all three jobs. In a **queue**, she gets her reply at once and workers do the rest, retrying
 on failure. Here a worker crashes after opening the dispute, before marking the job done, so the job runs again.
@@ -45,7 +45,7 @@ headroom.
     code('''print(spend.workers_needed())
 # What: Print how many background workers are needed. Why: enough to keep up at the peak without paying for idle ones.'''),
     md(f"""
-## Part B · Tonight's 200,000 summaries {concept_tag(27)}
+## Part B · Tonight's 200,000 summaries {concept_tag(25)}
 
 Not urgent, so don't spend peak capacity on them. **Batch inference** costs half and is usually done by morning.
 """),
@@ -91,7 +91,7 @@ print(f"Break-even: {breakeven(g['own GPUs a month'], per_msg):,.0f} messages a 
 Above about 540,000 messages a day our own GPUs are cheaper, *if* someone runs them well: monitoring, upgrades and a
 fallback (Lab 6) when they fail. Below it, the API's pay-as-you-go wins, and it scales to zero at night.
 
-## Part D · The bill, one lever at a time """ + concept_tag(13) + """
+## Part D · The bill, one lever at a time """ + concept_tag(27) + """
 
 Average cost of a chat turn, adding each lever from this track. The last column is the earlier concept each lever
 builds on.

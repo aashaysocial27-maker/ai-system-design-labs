@@ -25,7 +25,7 @@ designs. The next eight labs build the second one, step by step.
 > **1** Arrive · **2** Gateway & route · **3** Budget & cache · **4** Serve the model · **5** Stream back ·
 > **6** Survive failure · **7** Scale & spend · **8** Find the slow step · then the **capstone**: your design, priced and proven.
 
-{concepts.back_box(13, 2, 18)}
+{concepts.back_box(27, 5, 9)}
 """),
     md("## Setup"),
     code(SETUP),
